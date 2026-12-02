@@ -47,10 +47,23 @@
 <header class="top"><button class="mini-logo" onclick="show('home')">MURALIA<span>.</span></button><button class="back" onclick="show('home')">← Volver</button></header>
 <div class="heading"><div class="eyebrow">DISEÑA TU PROPUESTA</div><h1>Crear</h1><p>Construye una idea mural eligiendo los elementos que definirán la composición.</p></div>
 <div class="tiles">
-<button class="tile" onclick="detail('Formas y fondos','Elige la estructura visual, las formas, texturas y fondos que servirán de base a la composición.')"><span class="num">01 / BASE VISUAL</span><div><h2>Formas y fondos</h2><p>Define el lenguaje gráfico y el ambiente.</p></div><span class="arrow">↗</span></button>
-<button class="tile" onclick="detail('Personajes','Selecciona los personajes o elementos protagonistas que darán identidad al mural.')"><span class="num">02 / PROTAGONISTAS</span><div><h2>Personajes</h2><p>Incorpora figuras, personajes y elementos centrales.</p></div><span class="arrow">↗</span></button>
-<button class="tile" onclick="detail('Temática','Escoge el universo temático que dará sentido y coherencia al diseño.')"><span class="num">03 / CONCEPTO</span><div><h2>Temática</h2><p>Marca el concepto y el mensaje del mural.</p></div><span class="arrow">↗</span></button>
+<button class="tile" onclick="show('background')"><span class="num">01 / PRIMER PASO</span><div><h2>Fondo</h2><p>Empieza eligiendo el tipo de fondo que servirá de base al mural.</p></div><span class="arrow">↗</span></button>
 </div><footer class="footer"><span>CREACIÓN MODULAR</span><span>MURALIA.ES</span></footer>
+</section>
+<section id="background" class="screen app">
+<header class="top"><button class="mini-logo" onclick="show('home')">MURALIA<span>.</span></button><button class="back" onclick="show('create')">← Volver</button></header>
+<div class="heading"><div class="eyebrow">PASO 01 · FONDO</div><h1>Elige el fondo</h1><p>Selecciona una de las dos familias. La temática forma parte de los fondos, no es un paso independiente.</p></div>
+<div class="tiles">
+<button class="tile" onclick="selectBackground('Abstracto')"><span class="num">FONDO A</span><div><h2>Abstracto</h2><p>Formas, geometrías, ritmos, sistemas modulares y composiciones no figurativas.</p></div><span class="arrow">↗</span></button>
+<button class="tile" onclick="selectBackground('Temático')"><span class="num">FONDO B</span><div><h2>Temático</h2><p>Fondos construidos alrededor de un universo o concepto concreto.</p></div><span class="arrow">↗</span></button>
+</div><footer class="footer"><span>ELIGE UNA FAMILIA DE FONDO</span><span>MURALIA.ES</span></footer>
+</section>
+<section id="characters" class="screen app">
+<header class="top"><button class="mini-logo" onclick="show('home')">MURALIA<span>.</span></button><button class="back" onclick="show('background')">← Cambiar fondo</button></header>
+<div class="heading"><div class="eyebrow">PASO 02 · PERSONAJES</div><h1>Añadir personajes</h1><p id="chosenBackground"></p></div>
+<div class="tiles">
+<button class="tile" onclick="detail('Personajes','Selecciona los personajes o elementos protagonistas que darán identidad al mural.')"><span class="num">SIGUIENTE PASO</span><div><h2>Explorar personajes</h2><p>Incorpora figuras y elementos protagonistas sobre el fondo elegido.</p></div><span class="arrow">↗</span></button>
+</div><footer class="footer"><span>COMPOSICIÓN DEL MURAL</span><span>MURALIA.ES</span></footer>
 </section>
 <section id="detail" class="screen app">
 <header class="top"><button class="mini-logo" onclick="show('home')">MURALIA<span>.</span></button><button class="back" onclick="historyBack()">← Volver</button></header>
@@ -58,7 +71,7 @@
 <div class="empty"><strong>Esta sección está preparada para incorporar las láminas originales del catálogo.</strong><p>Estamos organizando los PDF y referencias visuales para que puedas consultarlos aquí sin alterar los diseños originales.</p></div>
 </section>
 <script>
-let previous='home';
+let previous='home';\nlet selectedBackground='';\nfunction selectBackground(type){selectedBackground=type;document.getElementById('chosenBackground').textContent='Fondo seleccionado: '+type+'. Ahora puedes incorporar los personajes que completarán la composición.';show('characters');}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 function detail(title,desc){previous=document.querySelector('.screen.active').id;document.getElementById('detailTitle').textContent=title;document.getElementById('detailDesc').textContent=desc;show('detail')}
 function historyBack(){show(previous)}
