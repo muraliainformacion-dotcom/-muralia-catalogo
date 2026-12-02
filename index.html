@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c43">
+<title>MURALIA.es · Catálogo visual</title>
+<meta name="description" content="Catálogo visual de soluciones murales de MURALIA.es. Recuperamos espacios. Transformamos entornos.">
+<style>
+:root{--petrol:#123c43;--petrol2:#1d5960;--turq:#63b9b0;--aqua:#d9eeea;--paper:#fbfcfa;--ink:#18373b;--muted:#6d8584;--orange:#d98245}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}button{font:inherit;cursor:pointer}.screen{min-height:100vh;display:none}.screen.active{display:flex}.welcome{align-items:center;justify-content:center;text-align:center;padding:32px;background:radial-gradient(ellipse at 50% 42%,#e7f2ef 0,#fbfcfa 62%)}.brand-button{border:0;background:none;color:var(--petrol);padding:30px;max-width:620px;width:100%;transition:.25s}.brand-button:hover{transform:translateY(-4px)}.wordmark{font-size:clamp(3.2rem,12vw,7.5rem);font-weight:850;letter-spacing:-.085em;line-height:.9}.wordmark span{color:var(--turq)}.brandline{margin:24px 0 8px;letter-spacing:.18em;font-size:.72rem;font-weight:700;color:var(--petrol2)}.enter{margin-top:42px;font-size:.75rem;letter-spacing:.2em;color:var(--muted)}.enter:after{content:"";display:block;width:46px;height:2px;background:var(--orange);margin:14px auto}
+.app{width:100%;display:block;padding:26px clamp(18px,5vw,70px) 60px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce8e4;padding-bottom:18px;margin-bottom:38px}.mini-logo{border:0;background:none;color:var(--petrol);font-size:1.55rem;font-weight:850;letter-spacing:-.07em}.mini-logo span{color:var(--turq)}.eyebrow{font-size:.68rem;letter-spacing:.18em;font-weight:750;color:var(--muted)}.back{border:1px solid #c8d9d4;background:white;border-radius:99px;padding:10px 16px;color:var(--petrol);font-size:.82rem}.heading{max-width:760px;margin:0 auto 34px;text-align:center}.heading h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.055em;color:var(--petrol);margin:8px 0 12px}.heading p{color:var(--muted);line-height:1.6;margin:0}.tiles{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.tile{min-height:190px;text-align:left;border:1px solid #dbe7e2;border-radius:16px;background:white;padding:24px;display:flex;flex-direction:column;justify-content:space-between;color:var(--petrol);transition:.2s}.tile:hover{border-color:var(--turq);transform:translateY(-3px);box-shadow:0 12px 30px #123c4310}.num{font-size:.72rem;letter-spacing:.16em;color:var(--orange);font-weight:800}.tile h2{font-size:1.35rem;letter-spacing:-.035em;margin:28px 0 8px}.tile p{font-size:.88rem;line-height:1.5;color:var(--muted);margin:0}.arrow{align-self:flex-end;font-size:1.3rem;color:var(--turq)}.footer{max-width:1100px;margin:46px auto 0;border-top:1px solid #dce8e4;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.72rem;letter-spacing:.08em}.empty{max-width:720px;margin:36px auto;padding:30px;border-radius:16px;background:#edf5f2;text-align:center;color:var(--petrol)}.empty p{color:var(--muted);line-height:1.6}.hidden{display:none!important}
+@media(max-width:600px){.app{padding:18px 16px 38px}.top{margin-bottom:28px}.tile{min-height:155px;padding:20px}.footer{font-size:.65rem}}
+</style>
+</head>
+<body>
+<section id="welcome" class="screen welcome active">
+<button class="brand-button" onclick="show('home')" aria-label="Entrar al catálogo MURALIA">
+<div class="wordmark">MURALIA<span>.</span></div>
+<div class="brandline">RECUPERAMOS ESPACIOS · TRANSFORMAMOS ENTORNOS</div>
+<div class="enter">ENTRAR AL CATÁLOGO ↓</div>
+</button>
+</section>
+<section id="home" class="screen app">
+<header class="top"><button class="mini-logo" onclick="show('welcome')">MURALIA<span>.</span></button><span class="eyebrow">CATÁLOGO VISUAL</span></header>
+<div class="heading"><div class="eyebrow">EXPLORA · IMAGINA · TRANSFORMA</div><h1>¿Qué quieres hacer?</h1><p>Descubre nuestras líneas de inspiración o empieza a construir una propuesta mural.</p></div>
+<div class="tiles">
+<button class="tile" onclick="show('create')"><span class="num">01 / CREACIÓN</span><div><h2>Crear</h2><p>Combina formas, fondos, personajes y temáticas para definir tu mural.</p></div><span class="arrow">↗</span></button>
+<button class="tile" onclick="show('examples')"><span class="num">02 / INSPIRACIÓN</span><div><h2>Ver ejemplos</h2><p>Explora las familias de catálogos y encuentra ideas para cada entorno.</p></div><span class="arrow">↗</span></button>
+</div>
+<footer class="footer"><span>REHABILITACIÓN · RENOVACIÓN · DECORACIÓN</span><span>MURALIA.ES</span></footer>
+</section>
+<section id="examples" class="screen app">
+<header class="top"><button class="mini-logo" onclick="show('home')">MURALIA<span>.</span></button><button class="back" onclick="show('home')">← Volver</button></header>
+<div class="heading"><div class="eyebrow">BIBLIOTECA DE INSPIRACIÓN</div><h1>Ver ejemplos</h1><p>Selecciona una categoría para explorar sus propuestas visuales.</p></div>
+<div class="tiles">
+<button class="tile" onclick="detail('Deportes','Personajes, fondos y combinaciones para instalaciones y espacios deportivos.')"><span class="num">01</span><div><h2>Deportes</h2><p>Murales dinámicos para instalaciones deportivas.</p></div><span class="arrow">↗</span></button>
+<button class="tile" onclick="detail('Juvenil · 12–18 años','Diseños, personajes y fondos pensados para espacios adolescentes.')"><span class="num">02</span><div><h2>Juvenil · 12–18 años</h2><p>Lenguaje visual actual para espacios jóvenes.</p></div><span class="arrow">↗</span></button>
+<button class="tile" onclick="detail('Fauna y entorno','Animales, entornos, flora y propuestas murales municipales.')"><span class="num">03</span><div><h2>Fauna y entorno</h2><p>Naturaleza, biodiversidad y paisaje.</p></div><span class="arrow">↗</span></button>
+<button class="tile" onclick="detail('Tercera edad e intergeneracional','Personas, memoria, infancia y encuentros entre generaciones.')"><span class="num">04</span><div><h2>Tercera edad e intergeneracional</h2><p>Memoria, comunidad y vínculos.</p></div><span class="arrow">↗</span></button>
+<button class="tile" onclick="detail('Ciencia y literatura','Ideas visuales inspiradas en conocimiento, lectura y cultura.')"><span class="num">05</span><div><h2>Ciencia y literatura</h2><p>Cultura, imaginación y aprendizaje.</p></div><span class="arrow">↗</span></button>
+<button class="tile" onclick="detail('Sistemas murales generales','Sistemas modulares, ideas murales y composiciones adaptables.')"><span class="num">06</span><div><h2>Sistemas murales generales</h2><p>Soluciones modulares y composiciones versátiles.</p></div><span class="arrow">↗</span></button>
+<button class="tile" onclick="detail('Catálogo comercial','Presentación de MURALIA, servicios y metodologías de trabajo.')"><span class="num">07</span><div><h2>Catálogo comercial</h2><p>Conoce MURALIA y nuestra forma de trabajar.</p></div><span class="arrow">↗</span></button>
+</div><footer class="footer"><span>CATÁLOGO DE REFERENCIAS</span><span>MURALIA.ES</span></footer>
+</section>
+<section id="create" class="screen app">
+<header class="top"><button class="mini-logo" onclick="show('home')">MURALIA<span>.</span></button><button class="back" onclick="show('home')">← Volver</button></header>
+<div class="heading"><div class="eyebrow">DISEÑA TU PROPUESTA</div><h1>Crear</h1><p>Construye una idea mural eligiendo los elementos que definirán la composición.</p></div>
+<div class="tiles">
+<button class="tile" onclick="detail('Formas y fondos','Elige la estructura visual, las formas, texturas y fondos que servirán de base a la composición.')"><span class="num">01 / BASE VISUAL</span><div><h2>Formas y fondos</h2><p>Define el lenguaje gráfico y el ambiente.</p></div><span class="arrow">↗</span></button>
+<button class="tile" onclick="detail('Personajes','Selecciona los personajes o elementos protagonistas que darán identidad al mural.')"><span class="num">02 / PROTAGONISTAS</span><div><h2>Personajes</h2><p>Incorpora figuras, personajes y elementos centrales.</p></div><span class="arrow">↗</span></button>
+<button class="tile" onclick="detail('Temática','Escoge el universo temático que dará sentido y coherencia al diseño.')"><span class="num">03 / CONCEPTO</span><div><h2>Temática</h2><p>Marca el concepto y el mensaje del mural.</p></div><span class="arrow">↗</span></button>
+</div><footer class="footer"><span>CREACIÓN MODULAR</span><span>MURALIA.ES</span></footer>
+</section>
+<section id="detail" class="screen app">
+<header class="top"><button class="mini-logo" onclick="show('home')">MURALIA<span>.</span></button><button class="back" onclick="historyBack()">← Volver</button></header>
+<div class="heading"><div class="eyebrow">MURALIA · CATÁLOGO</div><h1 id="detailTitle"></h1><p id="detailDesc"></p></div>
+<div class="empty"><strong>Esta sección está preparada para incorporar las láminas originales del catálogo.</strong><p>Estamos organizando los PDF y referencias visuales para que puedas consultarlos aquí sin alterar los diseños originales.</p></div>
+</section>
+<script>
+let previous='home';
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function detail(title,desc){previous=document.querySelector('.screen.active').id;document.getElementById('detailTitle').textContent=title;document.getElementById('detailDesc').textContent=desc;show('detail')}
+function historyBack(){show(previous)}
+</script>
+</body></html>
